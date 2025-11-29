@@ -1,0 +1,275 @@
+/* Modern UI - CRUD Data Barang (Teal & Amber Theme) */
+
+/* Skema Warna: 
+   - Primary: #00897b (Teal)
+   - Accent: #ffb300 (Amber/Gold)
+   - Danger: #c62828 (Dark Red)
+   - Secondary/Soft: #6c757d (Soft Gray)
+   - Background: #fafafa (Lightest Gray)
+*/
+
+/* 1. Base Styles */
+body {
+    margin: 0;
+    /* Latar belakang sangat terang */
+    background: #fafafa; 
+    font-family: 'Poppins', sans-serif;
+    color: #495057; 
+}
+
+.wrapper {
+    width: 95%;
+    max-width: 1050px; /* Lebih lebar untuk tampilan yang lebih terbuka */
+    margin: 40px auto;
+}
+
+/* 2. Card Style */
+.card {
+    background: #ffffff;
+    padding: 35px; /* Padding lebih besar */
+    border-radius: 16px; /* Sudut sedikit lebih tajam */
+    /* Shadow yang lebih ringan dan terdistribusi */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. Typography */
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #343a40; /* Darker text */
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.title.left {
+    text-align: left;
+}
+
+.subtitle {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #00897b; /* Teal untuk Subtitle */
+}
+
+/* Penanda Stok Rendah */
+.text-danger {
+    color: #c62828; /* Dark Red */
+    font-weight: 600;
+}
+
+/* 4. Inputs & Form */
+.input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px; /* Sudut Input sedikit lebih kecil */
+    border: 1px solid #dee2e6; 
+    margin-bottom: 15px;
+    background: #ffffff;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.input:focus {
+    border-color: #00897b; /* Primary color focus */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.2); 
+}
+
+/* Penataan Baru: Form Layout (4 columns for inputs) */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 15px;
+    align-items: end; /* Pastikan semua item sejajar di bagian bawah */
+}
+
+/* Tombol Simpan membentang 4 kolom penuh */
+.form-grid button.full {
+    grid-column: span 4;
+    margin-top: 5px; /* Jarak atas sedikit ditambah */
+}
+
+/* Input tersembunyi tidak mempengaruhi grid */
+.form-grid input[type="hidden"] {
+    grid-column: span 4;
+    margin: 0;
+}
+
+
+/* 5. Buttons */
+.btn {
+    width: 100%;
+    padding: 14px;
+    /* Warna tombol utama: Teal */
+    background: #00897b; 
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background: #00695c; /* Teal lebih gelap saat hover */
+    transform: translateY(-1px);
+}
+
+#loginBox .btn {
+    margin-top: 15px;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    /* Warna logout: Soft Gray */
+    background: #6c757d; 
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #5a6268;
+}
+
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #6c757d;
+}
+
+/* Header & Search */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.search-input {
+    width: 250px;
+    margin-bottom: 0;
+}
+
+
+/* 6. Table */
+.table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: separate; 
+    border-spacing: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.table thead {
+    /* Header tabel: Teal */
+    background: #00897b; 
+    color: white;
+}
+
+.table th {
+    padding: 15px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 2px solid #00695c; /* Border pemisah yang jelas */
+}
+
+/* Table header sortable style */
+.table th.sortable {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.table th.sortable:hover {
+    background: #00695c; 
+}
+
+.table td {
+    padding: 12px;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 14px;
+}
+
+/* Alternating row color */
+.table tbody tr:nth-child(even) {
+    background: #f8f9fa; 
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table tr:hover {
+    background: #e6f5f4; /* Light Teal hover */
+}
+
+/* Action columns alignment */
+.table th:last-child, .table td:last-child {
+    text-align: center;
+    width: 150px;
+}
+
+/* Action Buttons */
+.btn-warning, .btn-danger {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    color: #343a40; /* Text gelap untuk tombol terang */
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 0 4px;
+}
+
+.btn-warning {
+    /* Warning: Amber */
+    background: #ffb300; 
+}
+.btn-warning:hover {
+    background: #ff9800;
+}
+
+.btn-danger {
+    /* Danger: Dark Red */
+    background: #c62828;
+    color: white; /* Text putih untuk tombol merah gelap */
+}
+.btn-danger:hover {
+    background: #a92020;
+}
+
+/* 7. Utilities */
+.hidden {
+    display: none;
+}
+
+.hint {
+    text-align: center;
+    margin-top: 15px;
+    color: #adb5bd;
+    font-size: 13px;
+}

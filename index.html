@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CRUD Data Barang - Toko</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="wrapper">
+
+    <div id="loginBox" class="card">
+        <h2 class="title">Login Admin Toko</h2>
+
+        <input type="text" id="username" class="input" placeholder="Username">
+        <input type="password" id="password" class="input" placeholder="Password">
+
+        <button class="btn" onclick="login()">Login</button>
+
+        <p class="hint">Default login: <b>admin</b> / <b>admin123</b></p>
+    </div>
+
+    <div id="crudBox" class="card hidden">
+
+        <div class="header">
+            <h2 class="title left">Manajemen Data Barang</h2>
+            <div class="user-panel">
+                <span id="userLogged"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <h3 class="subtitle">Tambah / Edit Barang</h3>
+
+        <div class="form-grid">
+            <input type="hidden" id="editId">
+
+            <input type="text" id="kode" class="input" placeholder="Kode Barang (Contoh: B001)" required>
+            <input type="text" id="nama" class="input" placeholder="Nama Barang" required>
+            <input type="number" id="harga" class="input" placeholder="Harga (Rp)" required min="0">
+            <input type="number" id="stok" class="input" placeholder="Stok" required min="0">
+
+            <button class="btn full" onclick="saveData()">Simpan Data Barang</button>
+        </div>
+
+        <div class="header-table-controls">
+            <h3 class="subtitle left">Daftar Stok Barang</h3>
+            <input type="text" id="searchBox" class="input search-input" onkeyup="searchData()" placeholder="Cari Kode atau Nama Barang...">
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th id="th-kode" class="sortable" onclick="sortData('kode')">Kode</th>
+                    <th id="th-nama" class="sortable" onclick="sortData('nama')">Nama Barang</th>
+                    <th id="th-harga" class="sortable" onclick="sortData('harga')">Harga</th>
+                    <th id="th-stok" class="sortable" onclick="sortData('stok')">Stok</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body> 
+</html>
